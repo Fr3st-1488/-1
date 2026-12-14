@@ -1,0 +1,565 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Книжковий рай</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #382c24;
+}
+
+header {
+    background: #493323;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h2 {
+    margin-bottom: 13px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e9c89b;
+}
+
+.hero {
+    min-height: 570px;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 750px;
+    line-height: 1.7;
+}
+
+.btn {
+    background: #d7a96e;
+    color: #382719;
+    padding: 17px 40px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 65px 8%;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #493323;
+}
+
+.intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 35px;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #754a2c;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.dark {
+    background: #eee5d8;
+}
+
+.genres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 18px;
+}
+
+.genre {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+}
+
+.genre h3 {
+    color: #754a2c;
+    margin-bottom: 10px;
+}
+
+.info {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 1.8;
+    box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+footer {
+    background: #493323;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    line-height: 1.9;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 35px;
+    }
+    .hero p {
+        font-size: 17px;
+    }
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>📚 Книжковий рай</h2>
+
+    <nav>
+        <a href="#books">Популярні книги</a>
+        <a href="#genres">Жанри</a>
+        <a href="#recommend">Рекомендації</a>
+        <a href="#facts">Цікаві факти</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+</header>
+
+<!-- ГОЛОВНА -->
+
+<div class="hero">
+    <h1>Ласкаво просимо до Книжкового раю!</h1>
+
+    <p>
+        Привіт! Сьогодні ми поринемо у дивовижний світ книг.
+        Тут на тебе чекають захопливі пригоди, фантастичні
+        світи, цікаві історії та неймовірні відкриття.
+        Готовий знайти свою улюблену книгу?
+    </p>
+
+    <button class="btn" onclick="startReading()">
+        📖 Обрати книгу
+    </button>
+</div>
+
+<!-- КНИГИ -->
+
+<section id="books">
+
+<h2>📚 Популярні книги</h2>
+
+<p class="intro">
+Книги допомагають нам відкривати нові світи,
+дізнаватися цікаві факти та переживати неймовірні пригоди.
+Ось декілька відомих творів, які варто прочитати.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=800">
+
+<div class="card-content">
+<h3>Гаррі Поттер</h3>
+<p><b>Автор:</b> Джоан Роулінг.</p>
+<p><b>Жанр:</b> Фентезі, пригоди.</p>
+<p><b>Перша книга:</b> 1997 рік.</p>
+<p>
+Це історія про хлопчика Гаррі Поттера,
+який дізнається, що він чарівник.
+На нього чекають навчання у школі магії,
+нові друзі та небезпечні пригоди.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800">
+
+<div class="card-content">
+<h3>Маленький принц</h3>
+<p><b>Автор:</b> Антуан де Сент-Екзюпері.</p>
+<p><b>Жанр:</b> Філософська казка.</p>
+<p><b>Опублікована:</b> 1943 рік.</p>
+<p>
+Книга розповідає про маленького принца,
+який подорожує різними планетами.
+Він знайомиться з незвичайними персонажами
+та відкриває важливі життєві істини.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800">
+
+<div class="card-content">
+<h3>Робінзон Крузо</h3>
+<p><b>Автор:</b> Даніель Дефо.</p>
+<p><b>Жанр:</b> Пригоди.</p>
+<p><b>Опублікована:</b> 1719 рік.</p>
+<p>
+Головний герой після корабельної аварії
+опиняється на безлюдному острові.
+Йому доводиться вчитися виживати,
+будувати житло та шукати їжу.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800">
+
+<div class="card-content">
+<h3>Аліса в Країні див</h3>
+<p><b>Автор:</b> Льюїс Керрол.</p>
+<p><b>Жанр:</b> Казка, фентезі.</p>
+<p><b>Опублікована:</b> 1865 рік.</p>
+<p>
+Аліса потрапляє у дивовижний світ,
+де живуть незвичайні персонажі.
+На неї чекають дивні пригоди,
+загадки та цікаві зустрічі.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?w=800">
+
+<div class="card-content">
+<h3>Шерлок Холмс</h3>
+<p><b>Автор:</b> Артур Конан Дойл.</p>
+<p><b>Жанр:</b> Детектив.</p>
+<p><b>Перша збірка оповідань:</b> 1892 рік.</p>
+<p>
+Шерлок Холмс — відомий детектив,
+який розгадує складні таємниці
+за допомогою логіки, спостережливості
+та дедукції.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800">
+
+<div class="card-content">
+<h3>Тореадори з Васюківки</h3>
+<p><b>Автор:</b> Всеволод Нестайко.</p>
+<p><b>Жанр:</b> Пригоди, гумор.</p>
+<p><b>Опублікована:</b> 1963 рік.</p>
+<p>
+Це весела історія про пригоди двох друзів —
+Яви та Павлуші. Вони постійно вигадують
+нові ідеї та потрапляють у кумедні ситуації.
+</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ЖАНРИ -->
+
+<section id="genres" class="dark">
+
+<h2>📖 Книжкові жанри</h2>
+
+<p class="intro">
+Книги бувають різними. Кожен може знайти жанр,
+який найбільше відповідає його інтересам.
+</p>
+
+<div class="genres">
+
+<div class="genre">
+<h3>🐉 Фентезі</h3>
+<p>Магія, дракони, чарівники та вигадані світи.</p>
+</div>
+
+<div class="genre">
+<h3>🔍 Детективи</h3>
+<p>Таємниці, загадки та розслідування.</p>
+</div>
+
+<div class="genre">
+<h3>🚀 Фантастика</h3>
+<p>Космос, майбутнє та нові технології.</p>
+</div>
+
+<div class="genre">
+<h3>❤️ Романтика</h3>
+<p>Історії про почуття та стосунки.</p>
+</div>
+
+<div class="genre">
+<h3>⚔️ Пригоди</h3>
+<p>Подорожі, відкриття та небезпечні випробування.</p>
+</div>
+
+<div class="genre">
+<h3>📚 Історичні книги</h3>
+<p>Події минулого та життя людей різних епох.</p>
+</div>
+
+<div class="genre">
+<h3>😂 Гумор</h3>
+<p>Веселі історії та кумедні пригоди.</p>
+</div>
+
+<div class="genre">
+<h3>🧠 Психологія</h3>
+<p>Книги про мислення, емоції та розвиток.</p>
+</div>
+
+</div>
+</section>
+
+<!-- РЕКОМЕНДАЦІЇ -->
+
+<section id="recommend">
+
+<h2>⭐ Що почитати?</h2>
+
+<p class="intro">
+Якщо ти не знаєш, яку книгу обрати,
+ось декілька ідей для цікавого читання.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=800">
+<div class="card-content">
+<h3>Для любителів пригод</h3>
+<p>
+Обирай «Робінзона Крузо» або
+«Тореадорів з Васюківки».
+Ці книги подарують багато цікавих емоцій.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800">
+<div class="card-content">
+<h3>Для любителів магії</h3>
+<p>
+Спробуй прочитати «Гаррі Поттера».
+На тебе чекає світ чарівництва,
+таємниць і неймовірних пригод.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?w=800">
+<div class="card-content">
+<h3>Для любителів загадок</h3>
+<p>
+Книги про Шерлока Холмса допоможуть
+поринути у світ складних розслідувань
+та несподіваних відкриттів.
+</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ЦІКАВІ ФАКТИ -->
+
+<section id="facts" class="dark">
+
+<h2>💡 Цікаві факти про книги</h2>
+
+<div class="info">
+
+<p>
+📌 Найбільша бібліотека світу за обсягом фондів —
+Бібліотека Конгресу США.
+<br><br>
+
+📌 Папір почали виготовляти в Китаї приблизно
+у II столітті нашої ери.
+<br><br>
+
+📌 Першу друковану книгу в Європі за допомогою
+технології рухомих металевих літер створив
+Йоганн Гутенберг у XV столітті.
+<br><br>
+
+📌 Читання допомагає розширювати словниковий запас,
+розвивати уяву та дізнаватися нове.
+<br><br>
+
+📌 Книги бувають паперовими, електронними
+та аудіокнигами.
+</p>
+
+</div>
+</section>
+
+<!-- ПРО КНИЖКОВИЙ РАЙ -->
+
+<section>
+
+<h2>❤️ Чому варто читати?</h2>
+
+<p class="intro">
+Читання — це чудовий спосіб провести час із користю.
+Книги допомагають розвивати уяву, покращувати пам'ять,
+дізнаватися нове та краще розуміти навколишній світ.
+Кожна нова книга — це маленька подорож.
+</p>
+
+<div class="info" style="text-align:center">
+<h3>📚 Відкрий свою наступну історію!</h3>
+<p>
+Неважливо, який жанр ти обереш.
+Головне — знайти книгу, яка захопить тебе
+з першої сторінки.
+</p>
+</div>
+
+</section>
+
+<!-- КОНТАКТИ -->
+
+<section id="contacts" class="dark">
+
+<h2>📩 Про наш сайт</h2>
+
+<p class="intro">
+«Книжковий рай» — це навчальний проєкт,
+створений для всіх, хто любить читати,
+дізнаватися цікаве та відкривати нові історії.
+</p>
+
+<div class="info" style="text-align:center">
+<h3>Дякуємо за відвідування!</h3>
+<p>
+Сподіваємося, ти знайшов цікаву книгу
+та дізнався щось нове.
+</p>
+<p><b>Читайте більше — відкривайте більше!</b></p>
+</div>
+
+</section>
+
+<footer>
+<h3>📚 Книжковий рай</h3>
+<p>Навчальний проєкт | 2026 рік</p>
+<p>Світ книг — світ безмежних можливостей ❤️</p>
+</footer>
+
+<script>
+function startReading() {
+    document.getElementById("books").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>
